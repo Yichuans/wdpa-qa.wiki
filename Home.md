@@ -12,4 +12,15 @@ Bioinformatics internship • UNEP-WCMC • 10 June - 9 August 2019
 
 ---
 
+### Background
 
+### Installation
+
+### Usage
+
+### Troubleshooting common errors
+
+##### "Permission denied"
+The Excel workbook with QA results is still open. Close the workbook and try again.
+
+### Function descriptions
