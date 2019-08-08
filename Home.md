@@ -114,7 +114,7 @@ The Excel workbook with QA results is still open. Close the workbook and try aga
 The functions have two names: one that is present in the script, and one that is displayed in the Excel output.
 
 ---
-#### 4.2. Find inconsistent fields for the same WDPAID
+### 4.2. Find inconsistent fields for the same WDPAID
 ---
 
 **Rule**: if the `WDPAID` is the same among a group of `WDPA_PID`s, then related fields (e.g. `ISO3`) must be the same for the entire group. Output the WDPA_PIDs that do not adhere to this rule.
