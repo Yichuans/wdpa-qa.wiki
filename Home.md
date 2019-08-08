@@ -111,5 +111,52 @@ The Excel workbook with QA results is still open. Close the workbook and try aga
 
 ### Function descriptions
 
-##### The functions have two names: one that is present in the script, and one that is displayed in the Excel output.
+The functions have two names: one that is present in the script, and one that is displayed in the Excel output.
 
+---
+#### 4.2. Find inconsistent fields for the same WDPAID
+---
+
+**Rule**: if the `WDPAID` is the same among a group of `WDPA_PID`s, then related fields (e.g. `ISO3`) must be the same for the entire group. Output the WDPA_PIDs that do not adhere to this rule.
+
+#### 4.2.a. Inconsistent `NAME` - dif_name_same_id - `inconsistent_name_same_wdpaid`
+
+Find WDPA_PIDs that share the same WDPAID, but have inconsistencies in field `NAME`.
+
+#### 4.2.b. Inconsistent `ORIG_NAME` - dif_orig_name_same_id - `inconsistent_orig_name_same_wdpaid`
+
+Find WDPA_PIDs that share the same WDPAID, but have inconsistencies in field `ORIG_NAME`.
+
+---
+### 4.3 Find invalid values in fields
+---
+
+**Rule**: for a number of fields, only a set number of values are allowed. Output the WDPA_PIDs that do not adhere to this rule.
+
+#### 4.3.a. Invalid `PA_DEF` - ivd_pa_def - `invalid_pa_def`
+
+Find WDPA_PIDs that have a value unequal to 1 in field `PA_DEF`.
+
+#### 4.3.b. Invalid `DESIG_ENG` - international - ivd_desig_eng_international - `invalid_desig_eng_international`
+
+Find WDPA_PIDs whose `DESIG_ENG` is unequal to:
+
+- Ramsar Site, Wetland of International Importance
+- UNESCO-MAB Biosphere Reserve
+- World Heritage Site (natural or mixed)
+
+While `DESIG_TYPE` = 'International'
+
+#### 4.3.c. Invalid DESIG_ENG - regional - ivd_desig_eng_regional - `invalid_desig_eng_regional`
+
+Find WDPA_PIDs whose `DESIG_ENG` is unequal to:
+
+- Baltic Sea Protected Area (HELCOM) 
+- Specially Protected Area (Cartagena Convention) 
+- Marine Protected Area (CCAMLR) 
+- Marine Protected Area (OSPAR)
+- Site of Community Importance (Habitats Directive)
+- Special Protection Area (Birds Directive)
+- Specially Protected Areas of Mediterranean Importance (Barcelona Convention)
+
+While `DESIG_TYPE` = 'Regional'
