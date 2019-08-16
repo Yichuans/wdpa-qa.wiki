@@ -15,11 +15,17 @@ Bioinformatics internship • UNEP-WCMC • 10 June - 9 August 2019
 ## Index
 
 [Background](https://github.com/Yichuans/wdpa-qa/wiki#background)
+
 [Installation requirements](https://github.com/Yichuans/wdpa-qa/wiki#installation-requirements)
+
 [How RAMBO works](https://github.com/Yichuans/wdpa-qa/wiki#how-rambo-works)
+
 [Usage](https://github.com/Yichuans/wdpa-qa/wiki#usage)
+
 [Troubleshooting common errors](https://github.com/Yichuans/wdpa-qa/wiki#troubleshooting-common-errors-when-running-rambo)
+
 [Exploring RAMBO's output in Excel](https://github.com/Yichuans/wdpa-qa/wiki#exploring-rambos-output-in-excel)
+
 [Description of QA checks](https://github.com/Yichuans/wdpa-qa/wiki#description-of-qa-checks)
 
 ---
