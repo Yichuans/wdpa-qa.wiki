@@ -97,7 +97,7 @@ This folder consists of multiple files and a folder. Of these, only `qa.py` and 
 `qa.py` is a Python script that contains all QA checks. These checks are built according to the following principles:
 
 - Per type of check (e.g. looking for inconsistencies among WDPAID duplicates in a particular field), there is a single Factory Function. This is a Python function that performs the actual check.
-- For each field to check, there is an Input Function. These functions provide the variables  (fields and values) that need to be passed to the Factory Function to check for errors. Each of these Input Functions calls the corresponding Factory Function at the end of the function. In this way the Factory Function is re-used for multiple input variables.
+- For each field to check per Factory Function, there is an Input Function. These Input Functions provide the variables  (fields and values) that need to be passed to the Factory Function to check for errors. Each of these Input Functions calls the corresponding Factory Function at the end of the function. In this way the Factory Function is re-used for multiple input variables.
 - Some types of checks do not have a Factory Function - these are hardcoded checks that have only a single input.
 
 `export.py` is a Python script that exports the results of RAMBO to an Excel Workbook.
