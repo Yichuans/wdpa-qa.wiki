@@ -86,11 +86,11 @@ You are now ready to use your own Python environment that contains ArcPy.
 
 RAMBO is stored in a compressed file named `rambo_vX.Y.7z`. It consists of one `.tbx` file and a folder named `wdpa`.
 
-### `.tbx` file
+#### `.tbx` file
 
 This file is the ArcGIS toolbox to be loaded into an ArcGIS project. In this file, two scripts are embedded: `poly.py` and `point.py` (in ArcGIS, these scripts are labelled `WDPA polygon` and `WDPA point`). These Python scripts call the QA checks for polygon and point data, respectively, stored in script `qa.py` (see below).
 
-### `wdpa` folder
+#### `wdpa` folder
 
 This folder consists of multiple files and a folder. Of these, only `qa.py` and `export.py` are relevant to understand how RAMBO works.
 
