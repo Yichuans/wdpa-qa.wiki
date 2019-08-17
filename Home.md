@@ -52,54 +52,6 @@ Note: installing Anaconda is not required. Refrain from using any other Conda in
 
 ---
 
-### *Optional (developers only): setting up your Python environment*
-
-This is **not required** to run RAMBO, but it is **optional**. Doing this will allow you to update Python packages individually, e.g. to use new functionality of a package without having to wait for an ArcGIS Pro update. During ArcGIS Pro updates, Python packages are updated, but this happens infrequently.
-
-**Step 1**: Clone ArcGIS Pro's default Python environment called `arcgispro-py3`
-
-1. Open ESRI's `Python Command Prompt` - this comes with ArcGIS Pro's installation. In Windows, see folder `ArcGIS` in the Start menu.
-
-2. In the terminal, the first line should look similar to this:
-
-        (arcgispro-py3) C:\Users\[UserName]\AppData\Local\ESRI\conda\envs\
-
-3. Enter the following in the command-prompt:
-
-```    
-    # Display Python environments present
-    conda info --envs
-
-    # Become root (obtain administrator permissions)
-    conda activate root
-        
-    # If that yields an error, use:
-    activate root
-        
-    # Clone the default ArcPy environment
-    conda create --name [NameOfNewEnvironment] --clone arcgispro-py3
-        
-    # Activate the new environment
-    conda activate [NameOfNewEnvironment]
-        
-    # If that yields an error, use:
-    activate [NameOfNewEnvironment]
-        
-    # View all installed packages
-    conda list
-        
-    # Install required packages, e.g. pandas
-    conda install [nameOfPackage]
-```
-
-**Step 2**: Make the new Python environment ArcGIS Pro's default environment
-
-In ArcGIS Pro, go to Settings --> Python. This will display the Python Package Manager. Access 'Manage Environments', select the environment you just created, press OK and restart ArcGIS Pro. The new Python environment will now be loaded by default when starting ArcGIS Pro.
-
-You are now ready to use your own Python environment that contains ArcPy.
-
----
-
 ## How RAMBO works
 
 RAMBO is stored in a compressed file named `rambo_vX.Y.7z`. It consists of one `.tbx` file and a folder named `wdpa`.
@@ -143,21 +95,6 @@ If you wish to update or re-install RAMBO, please follow the steps below.
 2. Verify that step 1 deleted the RAMBO `.tbx` file and `wdpa` folder from your computer. If that did not happen, manually delete these.
 3. Close ArcGIS Pro.
 4. Follow steps 1-10 of the paragraph above ('Installing and using RAMBO in ArcGIS Pro').
-
-## *Developers only:* Creating the ArcGIS toolbox
-
-1. Open a blank project in ArcGIS Pro.
-2. On the ribbon, select Insert --> Toolbox --> New Toolbox.
-3. Specify the name of the toolbox.
-4. Once created, the toolbox will be present in the Catalog, under Toolboxes.
-5. Right-click the created toolbox --> New --> Script.
-6. In tab 'General', specify the name and label, then point to a script containing the main functions (`poly.py` or `point.py`).
-7. Ensure boxes 'Import script' and 'Store tool with relative path' are checked.
-8. In tab 'Parameters', add two parameters to specify the input type and the output folder.
-   - Label: WDPA polygon, Data Type: Feature Class, Type: Required, Direction: Input.
-   - Label: Output folder, Data Type: Folder, Type: Required, Direction: Input.
-9. Repeat steps 5-8 for another script if required (i.e. `poly.py` or `point.py`).
-10. Finally, add the toolbox and the WDPA folder (containing the QA scripts) collectively in a single compressed file. Subsequently, wherever this folder is uncompressed, the toolbox will be in the same folder as the WDPA QA scripts. This makes RAMBO portable.
 
 ---
 
@@ -1014,6 +951,73 @@ The second column, named marine_GIS_value, contains a value (0, 1, or 2) based o
 `GIS_M_AREA / GIS_AREA` is larger than or equal to 0.9
 
 If the marine_GIS_value is unequal to the MARINE value, then this is an error.
+
+---
+
+## For developers
+
+### Setting up your Python environment
+
+This is **not required** to run RAMBO, but it is **optional**. Doing this will allow you to update Python packages individually, e.g. to use new functionality of a package without having to wait for an ArcGIS Pro update. During ArcGIS Pro updates, Python packages are updated, but this happens infrequently.
+
+**Step 1**: Clone ArcGIS Pro's default Python environment called `arcgispro-py3`
+
+1. Open ESRI's `Python Command Prompt` - this comes with ArcGIS Pro's installation. In Windows, see folder `ArcGIS` in the Start menu.
+
+2. In the terminal, the first line should look similar to this:
+
+        (arcgispro-py3) C:\Users\[UserName]\AppData\Local\ESRI\conda\envs\
+
+3. Enter the following in the command-prompt:
+
+```    
+    # Display Python environments present
+    conda info --envs
+
+    # Become root (obtain administrator permissions)
+    conda activate root
+        
+    # If that yields an error, use:
+    activate root
+        
+    # Clone the default ArcPy environment
+    conda create --name [NameOfNewEnvironment] --clone arcgispro-py3
+        
+    # Activate the new environment
+    conda activate [NameOfNewEnvironment]
+        
+    # If that yields an error, use:
+    activate [NameOfNewEnvironment]
+        
+    # View all installed packages
+    conda list
+        
+    # Install required packages, e.g. pandas
+    conda install [nameOfPackage]
+```
+
+**Step 2**: Make the new Python environment ArcGIS Pro's default environment
+
+In ArcGIS Pro, go to Settings --> Python. This will display the Python Package Manager. Access 'Manage Environments', select the environment you just created, press OK and restart ArcGIS Pro. The new Python environment will now be loaded by default when starting ArcGIS Pro.
+
+You are now ready to use your own Python environment that contains ArcPy.
+
+---
+
+### Creating the ArcGIS toolbox
+
+1. Open a blank project in ArcGIS Pro.
+2. On the ribbon, select Insert --> Toolbox --> New Toolbox.
+3. Specify the name of the toolbox.
+4. Once created, the toolbox will be present in the Catalog, under Toolboxes.
+5. Right-click the created toolbox --> New --> Script.
+6. In tab 'General', specify the name and label, then point to a script containing the main functions (`poly.py` or `point.py`).
+7. Ensure boxes 'Import script' and 'Store tool with relative path' are checked.
+8. In tab 'Parameters', add two parameters to specify the input type and the output folder.
+   - Label: WDPA polygon, Data Type: Feature Class, Type: Required, Direction: Input.
+   - Label: Output folder, Data Type: Folder, Type: Required, Direction: Input.
+9. Repeat steps 5-8 for another script if required (i.e. `poly.py` or `point.py`).
+10. Finally, add the toolbox and the WDPA folder (containing the QA scripts) collectively in a single compressed file. Subsequently, wherever this folder is uncompressed, the toolbox will be in the same folder as the WDPA QA scripts. This makes RAMBO portable.
 
 ---
 
