@@ -30,6 +30,8 @@ Bioinformatics internship • UNEP-WCMC • 10 June - 9 August 2019
 
 [Description of QA checks](https://github.com/Yichuans/wdpa-qa/wiki#description-of-qa-checks)
 
+[For developers](https://github.com/Yichuans/wdpa-qa/wiki#for-developers)
+
 ---
 
 ## Background
