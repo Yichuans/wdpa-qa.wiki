@@ -157,6 +157,8 @@ Each check that returned errors has its own Excel sheet. The name of this sheet 
 
 ## Description of QA checks
 
+This is a list describing all QA checks that are included in RAMBO.
+
 Note: the checks have different names in the Excel file than in the quality assurance script (`qa.py`). The overview below shows both the name of the check as used in the Excel file, and the name of function in the script.
 
 ---
