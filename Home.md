@@ -124,32 +124,41 @@ This folder consists of multiple files and a folder. Of these, only `qa.py` and 
 
 ## Usage
 
-### Walkthrough: importing and using RAMBO in ArcGIS Pro
+### Installing and using RAMBO in ArcGIS Pro
 
-1. Download RAMBO (the WDPA QA tool), from this GitHub repository
-2. Unzip the file in a folder of your choosing
-3. Open a (non-empty / empty) project in ArcGIS Pro
-4. On the ribbon, select Insert --> Toolbox --> Add Toolbox
-5. Go to the folder where you unzipped RAMBO, select the `.tbx` file (with red icon), and press 'OK'
-5. Open the Catalog pane --> Toolboxes --> The WDPA QA toolbox should now be visible.
-6. Expand the toolbox, so that the embedded scripts become visible.
-4. Right-click the script to run (e.g. for polygons or points), click Open, and specify the input table (feature class attribute table) to be checked, and the output directory.
-5. Click Run, and click 'View Details' if you wish to see the progress
-6. The Excel output will be present in the previously specified output directory.
+1. Download RAMBO (the WDPA QA tool), from this GitHub repository.
+2. Unzip the file in a folder of your choosing.
+3. Open a (non-empty / empty) project in ArcGIS Pro.
+4. On the ribbon, select Insert --> Toolbox --> Add Toolbox.
+5. Go to the folder where you unzipped RAMBO, select the `.tbx` file (with red icon), and press 'OK'.
+6. Open the Catalog pane --> Toolboxes --> The WDPA QA toolbox should now be visible.
+7. Expand the toolbox, so that the embedded scripts become visible.
+8. Right-click the script to run (e.g. for polygons or points), click Open, and specify the input table (feature class attribute table) to be checked, and the output directory.
+9. Click Run, and click 'View Details' if you wish to see the progress.
+10. The Excel output will be present in the previously specified output directory.
+
+### Updating / re-installing RAMBO
+
+If you wish to update or re-install RAMBO, please follow the steps below.
+
+1. In ArcGIS Pro, delete the 'WDPA Quality Assurance' toolbox via the catalog.
+2. Verify that step 1 deleted the RAMBO `.tbx` file and `wdpa` folder from your computer. If that did not happen, manually delete these.
+3. Close ArcGIS Pro.
+4. Follow steps 1-10 of the paragraph above ('Installing and using RAMBO in ArcGIS Pro').
 
 ### *Developers only:* Creating the ArcGIS toolbox
 
-1. Open a blank project in ArcGIS Pro
-2. On the ribbon, select Insert --> Toolbox --> New Toolbox
-3. Specify the name of the toolbox
+1. Open a blank project in ArcGIS Pro.
+2. On the ribbon, select Insert --> Toolbox --> New Toolbox.
+3. Specify the name of the toolbox.
 4. Once created, the toolbox will be present in the Catalog, under Toolboxes.
-5. Right-click the created toolbox --> New --> Script
+5. Right-click the created toolbox --> New --> Script.
 6. In tab 'General', specify the name and label, then point to a script containing the main functions (`poly.py` or `point.py`).
-7. Ensure boxes 'Import script' and 'Store tool with relative path' are checked
-8. In tab 'Parameters', add two parameters to specify the input type and the output folder
-   - Label: WDPA polygon, Data Type: Feature Class, Type: Required, Direction: Input
-   - Label: Output folder, Data Type: Folder, Type: Required, Direction: Input
-9. Repeat steps 5-8 for another script if required (i.e. `poly.py` or `point.py`)
+7. Ensure boxes 'Import script' and 'Store tool with relative path' are checked.
+8. In tab 'Parameters', add two parameters to specify the input type and the output folder.
+   - Label: WDPA polygon, Data Type: Feature Class, Type: Required, Direction: Input.
+   - Label: Output folder, Data Type: Folder, Type: Required, Direction: Input.
+9. Repeat steps 5-8 for another script if required (i.e. `poly.py` or `point.py`).
 10. Finally, add the toolbox and the WDPA folder (containing the QA scripts) collectively in a single compressed file. Subsequently, wherever this folder is uncompressed, the toolbox will be in the same folder as the WDPA QA scripts. This makes RAMBO portable.
 
 ---
@@ -167,6 +176,10 @@ Your input was Points data while you tried to run the Polygon script. Specify th
 #### 3. "RuntimeError: Not signed into Portal."
 
 You do not have an internet connection. Connect to the internet, ensure that you are logged into the ArcGIS Pro portal, and try again.
+
+#### 4. You are analysing polygon data, but there are fewer checks present in the Excel Summary sheet than you were expecting.
+
+You may have run the 'WDPA QA Points' script instead of the 'WDPA QA Polygons' script. The former script does not include any GIS-related checks, e.g. gis_m_area_gt_gis_area (whether GIS_M_AREA > GIS_AREA), and therefore contains fewer checks than the WDPA QA Polygon script. Run RAMBO again and ensure you are using the correct script for the correct input type.
 
 ---
 
@@ -186,12 +199,12 @@ This sheet contains an overview of the checks' results.
 
 There are 3 labels:
 
--	**Fail**: violations of the WDPA rules or general logic 
+-	**Fail** (red): violations of the WDPA rules or general logic 
     - E.g. PA_DEF = 5
     - E.g. REP_M_AREA > REP_AREA.
--	**Check**: verification required whether these are true errors (e.g. ‘tiny_gis_area’ shows areas with a size smaller than 100 m2).
+-	**Check** (blue): verification required whether these are true errors (e.g. ‘tiny_gis_area’ shows areas with a size smaller than 100 m2).
     - E.g. for the same WDPAID, the associated WDPA_PIDs have different values for field NAME.
--	**Pass**: no errors found.
+-	**Pass** (green): no errors found.
 
 ### Navigation
 
