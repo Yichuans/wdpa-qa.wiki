@@ -20,9 +20,11 @@ Bioinformatics internship • UNEP-WCMC • 10 June - 9 August 2019
 
 [How RAMBO works](https://github.com/Yichuans/wdpa-qa/wiki#how-rambo-works)
 
-[Usage](https://github.com/Yichuans/wdpa-qa/wiki#usage)
+[Installing and using RAMBO in ArcGIS Pro](https://github.com/Yichuans/wdpa-qa/wiki#installing-and-using-rambo-in-arcgis-pro)
 
-[Troubleshooting common errors](https://github.com/Yichuans/wdpa-qa/wiki#troubleshooting-common-errors-when-running-rambo)
+[Updating and re-installing RAMBO](https://github.com/Yichuans/wdpa-qa/wiki#updating--re-installing-rambo)
+
+[Troubleshooting common errors](https://github.com/Yichuans/wdpa-qa/wiki#troubleshooting-common-errors)
 
 [Exploring RAMBO's output in Excel](https://github.com/Yichuans/wdpa-qa/wiki#exploring-rambos-output-in-excel)
 
@@ -98,7 +100,7 @@ If you wish to update or re-install RAMBO, please follow the steps below.
 
 ---
 
-## Troubleshooting common errors when running RAMBO
+## Troubleshooting common errors
 
 #### 1. "Permission denied"
 
