@@ -122,9 +122,7 @@ This folder consists of multiple files and a folder. Of these, only `qa.py` and 
 
 ---
 
-## Usage
-
-### Installing and using RAMBO in ArcGIS Pro
+## Installing and using RAMBO in ArcGIS Pro
 
 1. Download RAMBO (the WDPA QA tool), from this GitHub repository.
 2. Unzip the file in a folder of your choosing.
@@ -137,7 +135,7 @@ This folder consists of multiple files and a folder. Of these, only `qa.py` and 
 9. Click Run, and click 'View Details' if you wish to see the progress.
 10. The Excel output will be present in the previously specified output directory.
 
-### Updating / re-installing RAMBO
+## Updating / re-installing RAMBO
 
 If you wish to update or re-install RAMBO, please follow the steps below.
 
@@ -146,7 +144,7 @@ If you wish to update or re-install RAMBO, please follow the steps below.
 3. Close ArcGIS Pro.
 4. Follow steps 1-10 of the paragraph above ('Installing and using RAMBO in ArcGIS Pro').
 
-### *Developers only:* Creating the ArcGIS toolbox
+## *Developers only:* Creating the ArcGIS toolbox
 
 1. Open a blank project in ArcGIS Pro.
 2. On the ribbon, select Insert --> Toolbox --> New Toolbox.
