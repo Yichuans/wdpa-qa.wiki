@@ -58,20 +58,18 @@ Note: installing Anaconda is not required. Refrain from using any other Conda in
 
 ## How RAMBO works
 
-RAMBO is stored in a compressed file named `rambo_vX.Y.7z`. It consists of one `.tbx` file and a folder named `wdpa`.
-
 #### `.tbx` file
 
-This file is the ArcGIS toolbox to be loaded into an ArcGIS project. In this file, two scripts are embedded: `poly.py` and `point.py` (in ArcGIS, these scripts are labelled `WDPA QA Polygons` and `WDPA QA Points`). These Python scripts call the QA checks for polygon and point data, respectively, stored in script `qa.py` (see below).
+This file is the ArcGIS toolbox to be loaded into an ArcGIS project
 
-#### `wdpa` folder
+#### details
 
-This folder consists of multiple files and a folder. Of these, only `qa.py` and `export.py` are relevant to understand how RAMBO works.
-
-`qa.py` is a Python script that contains all QA checks. These checks are built according to the following principles:
+These checks are built according to the following principles:
 
 - Per type of check (e.g. looking for inconsistencies among WDPAID duplicates in a particular field), there is a single Factory Function. This is a Python function that performs the actual check.
+
 - For each field to check per Factory Function, there is an Input Function. These Input Functions provide the variables  (fields and values) that need to be passed to the Factory Function to check for errors. Each of these Input Functions calls the corresponding Factory Function at the end of the function. In this way the Factory Function is re-used for multiple input variables.
+
 - Some types of checks do not have a Factory Function - these are hardcoded checks that have only a single input.
 
 `export.py` is a Python script that exports the results of RAMBO to an Excel Workbook.
@@ -141,7 +139,7 @@ There are 3 labels:
 -	**Fail** (red): violations of the WDPA rules or general logic 
     - E.g. PA_DEF = 5
     - E.g. REP_M_AREA > REP_AREA.
--	**Check** (blue): verification required whether these are true errors (e.g. ‘tiny_gis_area’ shows areas with a size smaller than 100 m2).
+-	**Check** (yellow): verification required whether these are true errors (e.g. ‘tiny_gis_area’ shows areas with a size smaller than 100 m2).
     - E.g. for the same WDPAID, the associated WDPA_PIDs have different values for field NAME.
 -	**Pass** (green): no errors found.
 
