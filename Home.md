@@ -153,7 +153,7 @@ By default the first column and first row are frozen, so that the headers are al
 
 ### Sheets
 
-Each check that returned errors has its own Excel sheet. The name of this sheet is the same as the name of the check as listed in the Summary sheet. Sheets' tabs are colour-coded, and tab colours correspond with the Summary result (red for 'Fail', blue for 'Check').
+Each check that returned errors has its own Excel sheet. The name of this sheet is the same as the name of the check as listed in the Summary sheet. Sheets' tabs are colour-coded, and tab colours correspond with the Summary result (red for 'Fail', orange for 'Check').
 
 ---
 
